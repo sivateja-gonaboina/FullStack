@@ -2,6 +2,9 @@ import {useEffect,useState} from "react";
 import axios from "axios";
 import "./index.css";
 
+
+const API = "https://admin-dashboard-api-ma4f.onrender.com";
+
 function Landing(){
 
     const [email,setEmail] = useState("");
@@ -25,7 +28,7 @@ function Landing(){
 
     const fetchProjects = async ()=>{
         try{
-            const res = await axios.get("http://localhost:5000/projects");
+            const res = await axios.get(`${API}/projects`);
             setProjects(res.data);
         }catch(err){
             console.log(err);
@@ -34,7 +37,7 @@ function Landing(){
 
     const fetchClients = async ()=>{
         try{
-            const res = await axios.get("http://localhost:5000/clients");
+            const res = await axios.get(`${API}/clients`);
             setClients(res.data);
         }catch(err){
             console.log(err);
@@ -47,7 +50,7 @@ function Landing(){
 
     const submitContact = async ()=>{
         try{
-            await axios.post("http://localhost:5000/contacts",contact);
+            await axios.post( `${API}/contacts`,contact);
 
             alert("Submitted Successfully ✅");
 
@@ -65,7 +68,7 @@ function Landing(){
 
     const subscribe = async ()=>{
         try{
-            await axios.post("http://localhost:5000/subscribers",{email});
+            await axios.post(`${API}/subscribers`,{email});
 
             alert("Subscribed Successfully 🚀");
 

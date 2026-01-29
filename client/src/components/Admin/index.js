@@ -3,7 +3,7 @@ import axios from "axios";
 import "./index.css";
 
 /* 🔥 LOCAL API */
-const API = "http://localhost:5000";
+const API = "https://admin-dashboard-api-ma4f.onrender.com";
 
 function Admin() {
   /* ---------------- PROJECT STATE ---------------- */
